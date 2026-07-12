@@ -22,3 +22,11 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Environment secrets — never commit
+.env
+
+# Spring Boot build output and H2 database files
+server/target/
+server/data/
+server/maven.zip
