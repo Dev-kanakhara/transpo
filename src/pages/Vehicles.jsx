@@ -16,7 +16,9 @@ import {
     Trash2,
     ClipboardList,
     X,
-    Gauge
+    Gauge,
+    Compass,
+    Wrench
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { Button, Card, Badge, Input } from '../components/ui/BaseComponents';
@@ -307,7 +309,7 @@ export default function Vehicles({
                                         <div className="w-full h-2 bg-slate-100 dark:bg-slate-850 rounded-full overflow-hidden">
                                             <div
                                                 className={`h-full rounded-full transition-all duration-300 ${vehicle.fuelLevel <= 20 ? 'bg-danger' :
-                                                        vehicle.fuelLevel <= 50 ? 'bg-warning' : 'bg-primary'
+                                                    vehicle.fuelLevel <= 50 ? 'bg-warning' : 'bg-primary'
                                                     }`}
                                                 style={{ width: `${vehicle.fuelLevel}%` }}
                                             />

@@ -11,7 +11,8 @@ import {
     Gauge,
     Plus,
     ArrowUpRight,
-    ArrowDownRight
+    ArrowDownRight,
+    ShieldCheck
 } from 'lucide-react';
 import {
     BarChart,
@@ -366,9 +367,9 @@ export default function Dashboard({ setCurrentTab, onQuickAction }) {
                                             </td>
                                             <td className="px-5 py-3.5">
                                                 <span className={`inline-flex items-center text-xs font-semibold px-2 py-0.5 rounded-full border border-current ${trip.status === 'Completed' ? 'text-emerald-600 bg-emerald-50 dark:bg-emerald-950/20' :
-                                                        trip.status === 'On Route' ? 'text-amber-600 bg-amber-50 dark:bg-amber-950/20' :
-                                                            trip.status === 'Cancelled' ? 'text-rose-600 bg-rose-50 dark:bg-rose-950/20' :
-                                                                'text-indigo-600 bg-indigo-50 dark:bg-indigo-900/20'
+                                                    trip.status === 'On Route' ? 'text-amber-600 bg-amber-50 dark:bg-amber-950/20' :
+                                                        trip.status === 'Cancelled' ? 'text-rose-600 bg-rose-50 dark:bg-rose-950/20' :
+                                                            'text-indigo-600 bg-indigo-50 dark:bg-indigo-900/20'
                                                     }`}>
                                                     {trip.status}
                                                 </span>

@@ -40,15 +40,25 @@ export default function Expenses({
 
     const [formError, setFormError] = useState('');
 
+    // Enrich expenses with vehicleName if missing
+    const enrichedExpenses = expenses.map(exp => {
+        if (exp.vehicleName) return exp;
+        const veh = vehicles.find(v => v.id === exp.vehicleId);
+        return {
+            ...exp,
+            vehicleName: veh ? `${veh.name} (${veh.regNumber})` : 'Unknown Vehicle'
+        };
+    });
+
     // Calculations
-    const totalSpent = expenses.reduce((acc, curr) => acc + curr.amount, 0);
-    const fuelSpent = expenses.filter(e => e.type === 'Fuel').reduce((acc, curr) => acc + curr.amount, 0);
-    const maintSpent = expenses.filter(e => e.type === 'Maintenance').reduce((acc, curr) => acc + curr.amount, 0);
-    const tollsSpent = expenses.filter(e => ['Tolls', 'Permits', 'Toll'].includes(e.type)).reduce((acc, curr) => acc + curr.amount, 0);
+    const totalSpent = enrichedExpenses.reduce((acc, curr) => acc + curr.amount, 0);
+    const fuelSpent = enrichedExpenses.filter(e => e.type === 'Fuel').reduce((acc, curr) => acc + curr.amount, 0);
+    const maintSpent = enrichedExpenses.filter(e => e.type === 'Maintenance').reduce((acc, curr) => acc + curr.amount, 0);
+    const tollsSpent = enrichedExpenses.filter(e => ['Tolls', 'Permits', 'Toll'].includes(e.type)).reduce((acc, curr) => acc + curr.amount, 0);
     const otherSpent = totalSpent - fuelSpent - maintSpent - tollsSpent;
 
     // Filter logs list
-    const filteredExpenses = expenses.filter(exp => {
+    const filteredExpenses = enrichedExpenses.filter(exp => {
         const matchesSearch = exp.vehicleName.toLowerCase().includes(searchQuery.toLowerCase()) ||
             exp.id.toLowerCase().includes(searchQuery.toLowerCase());
         const matchesType = filterType === 'All' || exp.type === filterType;
@@ -57,8 +67,8 @@ export default function Expenses({
 
     const getExpenseIcon = (type) => {
         switch (type) {
-            case 'Fuel': return <Droplet className="w-4 h-4 text-sky-502 animate-pulse" />;
-            case 'Maintenance': return <Settings className="w-4 h-4 text-indigo-501" />;
+            case 'Fuel': return <Droplet className="w-4 h-4 text-sky-500 animate-pulse" />;
+            case 'Maintenance': return <Settings className="w-4 h-4 text-indigo-500" />;
             case 'Tolls': return <CreditCard className="w-4 h-4 text-emerald-500" />;
             default: return <DollarSign className="w-4 h-4 text-slate-500" />;
         }
@@ -212,8 +222,8 @@ export default function Expenses({
                                 key={type}
                                 onClick={() => setFilterType(type)}
                                 className={`px-3 py-1.5 rounded-full text-xs font-semibold border transition-all cursor-pointer ${isActive
-                                        ? 'bg-primary text-white border-primary shadow-sm'
-                                        : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50 dark:bg-slate-900 dark:text-slate-400 dark:border-slate-850 dark:hover:bg-slate-800'
+                                    ? 'bg-primary text-white border-primary shadow-sm'
+                                    : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50 dark:bg-slate-900 dark:text-slate-400 dark:border-slate-850 dark:hover:bg-slate-800'
                                     }`}
                             >
                                 {type}

@@ -13,7 +13,7 @@ import Expenses from './pages/Expenses';
 import Reports from './pages/Reports';
 import Settings from './pages/Settings';
 import { Drawer } from './components/ui/OverlaysAndTabs';
-import { Badge, Button } from './components/ui/BaseComponents';
+import { Badge, Button, Card } from './components/ui/BaseComponents';
 import {
   MOCK_VEHICLES,
   MOCK_DRIVERS,
@@ -22,15 +22,10 @@ import {
   MOCK_EXPENSES,
   NOTIFICATIONS
 } from './data/mockData';
-import { X, Check, CheckCheck, Trash2, Bell } from 'lucide-react';
+import { X, Check, CheckCheck, Trash2, Bell, CheckCircle } from 'lucide-react';
 
 function ApplicationShell() {
   const { user } = useAuth();
-
-  // Return login page if not authenticated
-  if (!user) {
-    return <Login />;
-  }
 
   // Core State
   const [activePage, setActivePage] = useState('dashboard');
@@ -44,6 +39,11 @@ function ApplicationShell() {
   const [maintenances, setMaintenances] = useState(MOCK_MAINTENANCE_CARDS);
   const [expenses, setExpenses] = useState(MOCK_EXPENSES);
   const [notifications, setNotifications] = useState(NOTIFICATIONS);
+
+  // Return login page if not authenticated
+  if (!user) {
+    return <Login />;
+  }
 
   // ---------------- ACTIONS / MUTATORS ----------------
 
