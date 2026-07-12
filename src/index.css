@@ -1,50 +1,66 @@
 @import "tailwindcss";
 
 @theme {
-  --color-primary: #6c4cf1;
-  --color-primary-light: #8b6ff9;
-  --color-primary-dark: #5535db;
-  --color-accent: #7c3aed;
-  --color-success: #10b981;
+  /* Primary */
+  --color-primary: #315098;
+  --color-primary-light: #4a67aa;
+  --color-primary-dark: #253d73;
+
+  /* Accent Palette */
+  --color-accent-1: #315098;
+  --color-accent-2: #8ca8be;
+  --color-accent-3: #afbdb0;
+  --color-accent-4: #e4c0be;
+  --color-accent-5: #fbd0e0;
+
+  /* UI */
+  --color-background: #f8fafc;
+  --color-surface: #ffffff;
+  --color-hover: #f5f8fb;
+  --color-border: #e7ecf3;
+
+  /* Text */
+  --color-title: #111827;
+  --color-body: #4b5563;
+  --color-secondary: #94a3b8;
+
+  /* Status */
+  --color-success: #22c55e;
   --color-warning: #f59e0b;
   --color-danger: #ef4444;
 }
-
-/* Custom font and variables */
 :root {
   font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
   line-height: 1.5;
   font-weight: 400;
-  color-scheme: light dark;
 }
 
 body {
   margin: 0;
   min-height: 100vh;
-  background-color: var(--color-slate-50);
-  color: var(--color-slate-900);
+  background: #f8fafc;
+  color: #111827;
 }
 
-.dark body {
-  background-color: #0f172a;
-  color: #f1f5f9;
-}
-
-/* Custom Scrollbars */
+/* Scrollbars */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
 }
+
 ::-webkit-scrollbar-track {
   background: transparent;
 }
+
 ::-webkit-scrollbar-thumb {
   background: #cbd5e1;
   border-radius: 3px;
 }
+
 .dark ::-webkit-scrollbar-thumb {
   background: #475569;
 }
+
 ::-webkit-scrollbar-thumb:hover {
   background: #94a3b8;
 }

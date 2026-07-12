@@ -137,7 +137,7 @@ export default function Dashboard({ setCurrentTab, onQuickAction }) {
         </>
       ),
       icon: Truck,
-      iconClass: "text-primary bg-indigo-50 border-indigo-100/50",
+      iconClass: "text-[#315098] bg-[#315098]/10 border-indigo-100/50",
       animation: "animate-pulse",
     },
     {
@@ -153,7 +153,7 @@ export default function Dashboard({ setCurrentTab, onQuickAction }) {
         </>
       ),
       icon: Users,
-      iconClass: "text-blue-600 bg-blue-50 border-blue-100/50",
+      iconClass: "text-[#315098] bg-[#8CA8BE]/20 border-blue-100/50",
     },
     {
       title: "Fleet Utilization",
@@ -166,14 +166,14 @@ export default function Dashboard({ setCurrentTab, onQuickAction }) {
         </>
       ),
       icon: Gauge,
-      iconClass: "text-emerald-600 bg-emerald-50 border-emerald-100/50",
+      iconClass: "text-[#22C55E] bg-[#AFBDB0]/20 border-emerald-100/50",
     },
     {
       title: "Net Op. Profit",
       value: `$${netProfit.toLocaleString()}`,
       desc: `Rev: $${monthlyRevenue.toLocaleString()} • Exp: $${monthlyExpense.toLocaleString()}`,
       icon: DollarSign,
-      iconClass: "text-accent bg-purple-50 border-purple-100/50",
+      iconClass: "text-[#315098] bg-[#FBD0E0]/30 border-purple-100/50",
       animation: "animate-bounce",
       style: { animationDuration: "3s" },
     },
@@ -444,7 +444,7 @@ export default function Dashboard({ setCurrentTab, onQuickAction }) {
             </h2>
             <button
               onClick={() => setCurrentTab("trips")}
-              className="text-xs font-semibold text-primary hover:underline flex items-center gap-1 cursor-pointer"
+              className="text-xs font-semibold text-[#315098] hover:underline flex items-center gap-1 cursor-pointer"
             >
               All Trips Dashboard <ArrowUpRight className="w-3.5 h-3.5" />
             </button>
@@ -453,7 +453,7 @@ export default function Dashboard({ setCurrentTab, onQuickAction }) {
           <div className="overflow-x-auto w-full">
             <table className="w-full text-left text-sm border-collapse">
               <thead>
-                <tr className="bg-slate-50 dark:bg-slate-900 border-b border-slate-100 dark:border-slate-800 font-semibold text-slate-500">
+                <tr className="bg-[#F8FAFC] dark:bg-slate-900 border-b border-slate-100 dark:border-slate-800 font-semibold text-slate-500">
                   <th className="px-5 py-3">Trip ID</th>
                   <th className="px-5 py-3">Destinations</th>
                   <th className="px-5 py-3">Assigned Vehicle</th>
@@ -497,12 +497,12 @@ export default function Dashboard({ setCurrentTab, onQuickAction }) {
                         <span
                           className={`inline-flex items-center text-xs font-semibold px-2 py-0.5 rounded-full border border-current ${
                             trip.status === "Completed"
-                              ? "text-emerald-600 bg-emerald-50 dark:bg-emerald-950/20"
+                              ? "text-[#22C55E] bg-[#AFBDB0]/20 dark:bg-emerald-950/20"
                               : trip.status === "On Route"
                                 ? "text-amber-600 bg-amber-50 dark:bg-amber-950/20"
                                 : trip.status === "Cancelled"
                                   ? "text-rose-600 bg-rose-50 dark:bg-rose-950/20"
-                                  : "text-indigo-600 bg-indigo-50 dark:bg-indigo-900/20"
+                                  : "text-indigo-600 bg-[#315098]/10 dark:bg-indigo-900/20"
                           }`}
                         >
                           {trip.status}
